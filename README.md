@@ -3,7 +3,11 @@
 > ⚠️ **Projet EN COURS : tout le jeu n'est pas encore doublé en français.** Chaque nouvelle version ajoute des voix.
 > Le setup le dit lui-même et montre, mission par mission, ce qui est fait et ce qui reste.
 
-**Où on en est (version du 2026-12-14 21:44) :** Histoire doublée de l'intro (Prologue) jusqu'à la mission « 23 Piège à touristes » (Chapitre 1) : 78 % en français. Ensuite on s'arrête : « 24 Home Sweet Home » et la suite ne sont pas finies. En tout (missions secondaires et ambiance comprises) : 37 % des voix en français, il reste 63 %.
+**Où on en est (version du 2026-12-14 21:44) :** Histoire doublée de l'intro (Prologue) jusqu'à la mission « 23 Piège à touristes » (Chapitre 1) : 82 % en français. Ensuite on s'arrête : « 24 Home Sweet Home » et la suite ne sont pas finies. En tout (missions secondaires et ambiance comprises) : 42 % des voix en français, il reste 58 %.
+
+![Le setup](docs/setup.png)
+
+🎬 **[Regarder la présentation (vidéo, voix de Lucia)](docs/presentation.mp4)**
 
 ## Installer
 
@@ -20,63 +24,63 @@ Windows peut afficher « Éditeur inconnu » : le setup est signé « The king 3
 
 | Partie | Mission | Voix en français | Reste |
 |---|---|---|---|
-| Prologue | 1 Prologue | 🟡 87 % (212/245) | 13 % |
-| Chapitre 1 | 2 Partie de pêche | ✅ 95 % (398/420) | 5 % |
+| Prologue | 1 Prologue | 🟡 93 % (229/245) | 7 % |
+| Chapitre 1 | 2 Partie de pêche | ✅ 98 % (413/420) | 2 % |
 | Chapitre 1 | 3 Aux armes | ✅ 100 % (84/84) | 0 % |
 | Chapitre 1 | 4 Attention indésirable | 🟡 87 % (13/15) | 13 % |
-| Chapitre 1 | 5 Frais de labo | 🟡 35 % (12/34) | 65 % |
+| Chapitre 1 | 5 Frais de labo | 🟡 38 % (13/34) | 62 % |
 | Chapitre 1 | 6 Plomberie | 🟡 51 % (58/113) | 49 % |
 | Chapitre 1 | 7 Juste une égratignure | 🟡 58 % (197/338) | 42 % |
-| Chapitre 1 | 7 opt. Rhum de Shirley, scooter du voisin | ⬜ 0 % (0/256) | 100 % |
-| Chapitre 1 | 8 Hé, Arnold ! | 🟡 67 % (99/148) | 33 % |
-| Chapitre 1 | 9 Island Dreams | 🟡 36 % (130/363) | 64 % |
-| Chapitre 1 | 10 Feng Shui | 🟡 77 % (74/96) | 23 % |
+| Chapitre 1 | 7 opt. Rhum de Shirley, scooter du voisin | 🟡 3 % (8/256) | 97 % |
+| Chapitre 1 | 8 Hé, Arnold ! | 🟡 68 % (100/148) | 32 % |
+| Chapitre 1 | 9 Island Dreams | 🟡 47 % (171/363) | 53 % |
+| Chapitre 1 | 10 Feng Shui | 🟡 80 % (77/96) | 20 % |
 | Chapitre 1 | 10 opt. Fleurs (boutique) | ⬜ 0 % (0/46) | 100 % |
 | Chapitre 1 | 10 opt. Collier (bijouterie) | ⬜ 0 % (0/46) | 100 % |
 | Chapitre 1 | 10 opt. Vêtements chez Andy | ⬜ 0 % (0/47) | 100 % |
-| Chapitre 1 | 10 opt. Pêcher un poisson-perroquet | ⬜ 0 % (0/28) | 100 % |
+| Chapitre 1 | 10 opt. Pêcher un poisson-perroquet | 🟡 4 % (1/28) | 96 % |
 | Chapitre 1 | 11 Enfin libre | 🟡 82 % (18/22) | 18 % |
-| Chapitre 1 | 13 BuckMe | ✅ 98 % (42/43) | 2 % |
-| Chapitre 1 | 14 Terre à terre | 🟡 73 % (150/205) | 27 % |
-| Chapitre 1 | 14 opt. Méditer avec Lucia | ⬜ 0 % (0/149) | 100 % |
-| Chapitre 1 | 15-16 Dépôt et épargne BuckMe | ✅ 95 % (21/22) | 5 % |
-| Chapitre 1 | 17 Permission de sortie | 🟡 90 % (1051/1163) | 10 % |
-| Chapitre 1 | 18 Ciel dégagé | ✅ 98 % (257/262) | 2 % |
-| Chapitre 1 | 19 Une vie à construire | 🟡 58 % (7/12) | 42 % |
-| Chapitre 1 | 19 opt. Sonnez la cloche ! | ⬜ 0 % (0/277) | 100 % |
-| Chapitre 1 | 20 Bourbier | 🟡 88 % (297/336) | 12 % |
-| Chapitre 1 | 21 Bye bye Don | 🟡 92 % (74/80) | 8 % |
+| Chapitre 1 | 13 BuckMe | ✅ 100 % (43/43) | 0 % |
+| Chapitre 1 | 14 Terre à terre | 🟡 81 % (166/205) | 19 % |
+| Chapitre 1 | 14 opt. Méditer avec Lucia | 🟡 3 % (5/149) | 97 % |
+| Chapitre 1 | 15-16 Dépôt et épargne BuckMe | ✅ 100 % (22/22) | 0 % |
+| Chapitre 1 | 17 Permission de sortie | 🟡 94 % (1098/1163) | 6 % |
+| Chapitre 1 | 18 Ciel dégagé | ✅ 99 % (259/262) | 1 % |
+| Chapitre 1 | 19 Une vie à construire | 🟡 67 % (8/12) | 33 % |
+| Chapitre 1 | 19 opt. Sonnez la cloche ! | 🟡 8 % (21/277) | 92 % |
+| Chapitre 1 | 20 Bourbier | 🟡 92 % (309/336) | 8 % |
+| Chapitre 1 | 21 Bye bye Don | ✅ 95 % (76/80) | 5 % |
 | Chapitre 1 | 21 opt. Drogue perdue de Donnie | ⬜ 0 % (0/6) | 100 % |
-| Chapitre 1 | 22 Recalibrage | 🟡 81 % (26/32) | 19 % |
-| Chapitre 1 | 23 Piège à touristes | 🟡 53 % (163/306) | 47 % |
-| Chapitre 1 | 24 Home Sweet Home | 🟡 18 % (46/250) | 82 % |
-| Chapitre 1 | 25 Sortie d'hôpital | 🟡 12 % (22/189) | 88 % |
+| Chapitre 1 | 22 Recalibrage | 🟡 88 % (28/32) | 12 % |
+| Chapitre 1 | 23 Piège à touristes | 🟡 60 % (185/306) | 40 % |
+| Chapitre 1 | 24 Home Sweet Home | 🟡 42 % (105/250) | 58 % |
+| Chapitre 1 | 25 Sortie d'hôpital | 🟡 31 % (59/189) | 69 % |
 | Chapitre 2 | 26 Y a quoi dans le sac ? | 🟡 26 % (5/19) | 74 % |
-| Chapitre 2 | 27 Traque d'ambulance | 🟡 6 % (9/140) | 94 % |
-| Chapitre 2 | 28 Premiers secours | 🟡 7 % (1/14) | 93 % |
+| Chapitre 2 | 27 Traque d'ambulance | 🟡 10 % (14/140) | 90 % |
+| Chapitre 2 | 28 Premiers secours | 🟡 29 % (4/14) | 71 % |
 | Chapitre 2 | 30 Nouvelle adresse | ⬜ 0 % (0/6) | 100 % |
-| Chapitre 2 | 31 Virée entre filles (+ 33, 34, 38 sans doute) | 🟡 24 % (160/663) | 76 % |
+| Chapitre 2 | 31 Virée entre filles (+ 33, 34, 38 sans doute) | 🟡 29 % (191/663) | 71 % |
 | Chapitre 2 | 32 Moses | 🟡 20 % (14/70) | 80 % |
-| Chapitre 2 | 35 Fournisseur d'antidouleurs | 🟡 13 % (56/438) | 87 % |
-| Chapitre 2 | 36 Véhicule quotidien | 🟡 42 % (128/305) | 58 % |
-| Chapitre 2 | 37 Retard de paiement | 🟡 55 % (76/138) | 45 % |
+| Chapitre 2 | 35 Fournisseur d'antidouleurs | 🟡 22 % (97/438) | 78 % |
+| Chapitre 2 | 36 Véhicule quotidien | 🟡 44 % (135/305) | 56 % |
+| Chapitre 2 | 37 Retard de paiement | 🟡 59 % (81/138) | 41 % |
 | Chapitre 2 | 38 Et moi Dunk ! | 🟡 39 % (19/49) | 61 % |
-| Chapitre 2 | 39-40 Course matinale / Pause café | ⬜ 0 % (0/293) | 100 % |
-| Chapitre 2 | opt. Thrillbilly Mud Club | ⬜ 0 % (0/167) | 100 % |
+| Chapitre 2 | 39-40 Course matinale / Pause café | 🟡 1 % (2/293) | 99 % |
+| Chapitre 2 | opt. Thrillbilly Mud Club | 🟡 1 % (1/167) | 99 % |
 | Chapitre 2 | opt. Braquer le prêteur sur gages | ⬜ 0 % (0/18) | 100 % |
 | Chapitre 2 | opt. Braquer le bowling | ⬜ 0 % (0/6) | 100 % |
 | Chapitre 2 | opt. Voiture à la fourrière | ⬜ 0 % (0/89) | 100 % |
-| Chapitre 2 | 41 Préparer Vice City | ⬜ 0 % (0/116) | 100 % |
-| Chapitre 2 | 42 Délits et délices | 🟡 30 % (221/726) | 70 % |
-| Chapitre 2 | 43 Heurts de départ | 🟡 22 % (37/170) | 78 % |
-| Chapitre 1 | ensemble Chapitre 1, ambiance de la maison et appels | 🟡 2 % (24/1202) | 98 % |
-| Chapitre 2 | ensemble Chapitre 2, motel, ambiance et appels | ⬜ 0 % (0/1176) | 100 % |
+| Chapitre 2 | 41 Préparer Vice City | 🟡 3 % (4/116) | 97 % |
+| Chapitre 2 | 42 Délits et délices | 🟡 36 % (264/726) | 64 % |
+| Chapitre 2 | 43 Heurts de départ | 🟡 26 % (45/170) | 74 % |
+| Chapitre 1 | ensemble Chapitre 1, ambiance de la maison et appels | 🟡 8 % (100/1202) | 92 % |
+| Chapitre 2 | ensemble Chapitre 2, motel, ambiance et appels | 🟡 3 % (35/1176) | 97 % |
 
 ## Évolution du projet (chaque version)
 
 | Version | Date | Histoire principale | Tout le jeu (chap. 1-2) | Voix dans le setup |
 |---|---|---|---|---|
-| v2026.12.14-21h44 | 2026-12-14 21:44 | 53 % | 37 % | 3158 |
+| v2026.12.14-21h44 | 2026-12-14 21:44 | 58 % | 42 % | 3158 |
 
 ## Ce que le doublage a coûté
 

@@ -9,6 +9,8 @@ DEPOT_LOCAL = os.path.join(ICI, "depot")
 HISTO = os.path.join(ICI, "historique-versions.json")  # une ligne par version publiée (ne pas supprimer)
 SOURCES = ["moteur.py", "setup_vf.py", "construire_manifeste.py", "construire.py", "composer_musique.py",
            "test_copie.py", "publier.py", "depot.py", "version.txt", "icone.ico"]
+DOCS = {"setup.png": os.path.join(ICI, "..", "presentation", "setup.png"),  # image et vidéo montrées sur la page
+        "presentation.mp4": os.path.join(ICI, "..", "presentation", "Doublage-FR-presentation.mp4")}  # musique originale, pas MKW
 COUT = os.path.join(ICI, "cout.txt")  # ce que le doublage a coûté, écrit par The king 3 (texte libre)
 
 # personnages principaux -> voix ElevenLabs (bibliothèque, jamais de clonage de vraies personnes)
@@ -52,6 +54,8 @@ def readme(m, h):
          "> ⚠️ **Projet EN COURS : tout le jeu n'est pas encore doublé en français.** Chaque nouvelle version ajoute des voix.",
          "> Le setup le dit lui-même et montre, mission par mission, ce qui est fait et ce qui reste.", "",
          f"**Où on en est (version du {m['date']}) :** {phrase}", "",
+         "![Le setup](docs/setup.png)", "",
+         "🎬 **[Regarder la présentation (vidéo, voix de Lucia)](docs/presentation.mp4)**", "",
          "## Installer", "",
          "1. Télécharge `Setup-Doublage-FR-GTA-VI.exe` dans la [dernière version](../../releases/latest).",
          "2. Ferme le jeu, lance le setup : il trouve le jeu tout seul (sinon « Parcourir »).",
@@ -125,6 +129,10 @@ def preparer(m, tag):
     subprocess.run(["git", "-C", DEPOT_LOCAL, "pull", "--ff-only"], check=True)
     h = noter_version(m, tag)
     os.makedirs(os.path.join(DEPOT_LOCAL, "setup"), exist_ok=True)
+    os.makedirs(os.path.join(DEPOT_LOCAL, "docs"), exist_ok=True)
+    for nom, src in DOCS.items():
+        if os.path.isfile(src):
+            shutil.copy2(src, os.path.join(DEPOT_LOCAL, "docs", nom))
     for f in SOURCES:
         shutil.copy2(os.path.join(ICI, f), os.path.join(DEPOT_LOCAL, "setup", f))
     for nom, texte in (("README.md", readme(m, h)), ("CONTRIBUER.md", CONTRIBUER), ("VOIX.md", voix_md())):
@@ -132,7 +140,20 @@ def preparer(m, tag):
     open(os.path.join(DEPOT_LOCAL, ".gitignore"), "w").write("build/\ndist/\n__pycache__/\n*.zst\n*.wav\n")
 
 
+def recompter(m, tag):
+    """Pourcentages refaits avec le calcul actuel (rires/« hmm » restés anglais = faits), pour la MÊME version publiée :
+    refusé si le jeu a changé depuis le paquet (il compterait des voix que le paquet n'a pas)."""
+    import construire_manifeste, reste_reel
+    if os.path.getmtime(reste_reel.JEU) > os.path.getmtime(os.path.join(ICI, "build", "manifeste.json")):
+        sys.exit("le jeu a changé depuis le paquet : refaire un paquet (construire.py) plutôt que recompter")
+    if os.path.isfile(HISTO):
+        h = [x for x in json.load(open(HISTO, encoding="utf-8")) if x["tag"] != tag]
+        json.dump(h, open(HISTO, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return {**m, "couverture": construire_manifeste.couverture()}
+
+
 if __name__ == "__main__":
     m = json.load(open(os.path.join(ICI, "build", "manifeste.json"), encoding="utf-8"))
-    preparer(m, sys.argv[1] if len(sys.argv) > 1 else "v" + m["date"].replace("-", ".").replace(" ", "-").replace(":", "h"))
+    tag = next((a for a in sys.argv[1:] if not a.startswith("--")), "v" + m["date"].replace("-", ".").replace(" ", "-").replace(":", "h"))
+    preparer(recompter(m, tag) if "--recompter" in sys.argv else m, tag)
     print("prêt (rien envoyé) :", DEPOT_LOCAL)
