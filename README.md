@@ -7,7 +7,7 @@
 
 ![Le setup](docs/setup.png)
 
-🎬 **[Regarder la présentation (vidéo, voix de Lucia)](docs/presentation.mp4)**
+🎬 **[Regarder la présentation (vidéo, voix de Lucia)](https://x.com/Christiangoma9/status/2132626223532573089/video/1)**
 
 ## Installer
 
