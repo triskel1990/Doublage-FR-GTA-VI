@@ -108,21 +108,29 @@ class Setup:
 
     def etat(self, d):
         v = moteur.verifier(d, self.m)
-        n = sum(len(x) for x in v["plan"].values())
-        garde = v["deja"] + v["anciens"]
-        gardes = f" {garde} voix déjà en français sur ce jeu seront laissées telles quelles." if garde else ""
+        n = moteur.a_faire(v)
+        garde = v["deja"]
+        gardes = f" {garde} voix déjà à jour sur ce jeu seront laissées telles quelles." if garde else ""
+        if v["anciens"]:
+            gardes += f" Dont {v['anciens']} voix françaises corrigées qui remplaceront les anciennes."
         if v["inconnus"]:
             gardes += f" {v['inconnus']} voix modifiées par autre chose : pas touchées."
         if n:
-            self.dire(f"Jeu prêt : {n} nouvelles voix françaises à poser.{gardes} Clique sur « Installer les voix FR ».")
+            self.dire(f"Jeu prêt : {n} voix françaises à poser.{gardes} Clique sur « Installer les voix FR ».")
         else:
             self.dire(f"Rien de nouveau à poser : ce jeu a déjà toutes les voix françaises de ce setup.{gardes} Bon jeu !", "#8dffb0")
+
+    def non_posees(self, d, m):
+        """Après une installation : dit clairement au joueur les voix que le setup n'a pas pu poser."""
+        k = moteur.verifier(d, m)["inconnus"]
+        return (f" ATTENTION : {k} voix n'ont pas pu être posées et restent comme avant (souvent en anglais) : "
+                "à ces endroits ton jeu n'est pas identique au jeu d'origine." if k else "")
 
     def verifier_maj(self, d):
         """Au démarrage : regarde discrètement sur GitHub s'il y a des voix nouvelles pour ce jeu (ne télécharge rien)."""
         try:
             m, _ = moteur.derniere_version()
-            n = sum(len(x) for x in moteur.verifier(d, m)["plan"].values())
+            n = moteur.a_faire(moteur.verifier(d, m))
         except moteur.Refus:
             return  # pas d'Internet ou rien de publié : le setup marche quand même
         if n:
@@ -137,7 +145,7 @@ class Setup:
         def t():
             self.dire("Recherche d'une mise à jour sur GitHub...")
             m, url = moteur.derniere_version()
-            n = sum(len(x) for x in moteur.verifier(d, m)["plan"].values())
+            n = moteur.a_faire(moteur.verifier(d, m))
             if not n:
                 self.dire(f"Tu as déjà toutes les voix de la dernière version (du {m['date']}). Rien à faire.", "#8dffb0")
                 return
@@ -152,8 +160,9 @@ class Setup:
             self.couverture, self.detail = moteur.resume_couverture(m)
             self.root.after(0, lambda: self.c.itemconfigure(self.t_couverture, text=self.couverture))
             self.avance(1, 1, "")
+            reste = self.non_posees(d, m)
             self.dire(f"Mise à jour faite : {fait} nouvelles voix françaises posées et relues. "
-                      "Celles qui étaient déjà en français n'ont pas été touchées.", "#8dffb0")
+                      "Celles qui étaient déjà à jour n'ont pas été touchées." + reste, ORANGE if reste else "#8dffb0")
         self.en_fond(t)
 
     def montrer_detail(self):
@@ -194,15 +203,16 @@ class Setup:
                                    "Avant ça, il garde une copie de tes fichiers d'origine dans\n"
                                    f"{os.path.join(d, moteur.DOSSIER_SAUVEGARDE)}\n"
                                    "(« Retour arrière » remet tout comme avant).\n"
-                                   "Les voix déjà en français sur ton jeu ne sont pas touchées : seules les nouvelles sont posées.\n\n"
+                                   "Les voix déjà à jour ne sont pas touchées. Les anciennes versions de nos voix sont remplacées par les corrigées.\n\n"
                                    f"{self.couverture}\n\nLe jeu doit être fermé. On y va ?"):
             return
 
         def t():
             n = moteur.installer(d, self.m, os.path.join(RES, "voix-fr.zst"), self.avance)
             self.avance(1, 1, "")
-            self.dire(f"C'est fait : {n} nouvelles voix françaises posées et relues. Lance le jeu, bon jeu !" if n
-                      else "Le doublage français était déjà installé. Rien à faire.", "#8dffb0")
+            reste = self.non_posees(d, self.m)
+            self.dire((f"C'est fait : {n} nouvelles voix françaises posées et relues. Lance le jeu, bon jeu !" if n
+                       else "Le doublage français était déjà installé. Rien à faire.") + reste, ORANGE if reste else "#8dffb0")
         self.en_fond(t)
 
     def retour(self):

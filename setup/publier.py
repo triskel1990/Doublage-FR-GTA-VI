@@ -13,9 +13,9 @@ if subprocess.run(["gh", "repo", "view", moteur.DEPOT], capture_output=True).ret
     subprocess.run(["gh", "repo", "create", moteur.DEPOT, "--public", "--add-readme", "--description",
                     "Doublage français de GTA VI — The king 3 - Congolais RDC. Ne contient aucun fichier de Rockstar Games."],
                    check=True)
-notes = (f"Voix françaises du {m['date']} — signé {m['signature']}.\n\n{phrase}\n\n"
-         "Télécharger Setup-Doublage-FR-GTA-VI.exe, jeu fermé. Si tu as déjà le setup : bouton « Mise à jour » "
-         "(seules les nouvelles voix sont posées, celles déjà en français ne sont pas touchées).\n\n"
+# notes-version.md : ce qui est corrigé / ajouté dans CETTE version, écrit à la main avant de publier
+nouveautes = open("notes-version.md", encoding="utf-8").read() if os.path.isfile("notes-version.md") else ""
+notes = (f"Voix françaises du {m['date']} — signé {m['signature']}.\n\n{phrase}\n\n{nouveautes}\n\n## Avancement\n\n"
          + "\n".join(f"- {l}" for l in detail if l))
 subprocess.run(["gh", "release", "create", tag, r"dist\Setup-Doublage-FR-GTA-VI.exe", r"build\manifeste.json",
                 r"build\voix-fr.zst", "--repo", moteur.DEPOT, "--title", f"Voix FR du {m['date']}", "--notes", notes],

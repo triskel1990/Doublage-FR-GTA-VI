@@ -3,7 +3,7 @@
 > ⚠️ **Projet EN COURS : tout le jeu n'est pas encore doublé en français.** Chaque nouvelle version ajoute des voix.
 > Le setup le dit lui-même et montre, mission par mission, ce qui est fait et ce qui reste.
 
-**Où on en est (version du 2026-12-14 21:44) :** Histoire doublée de l'intro (Prologue) jusqu'à la mission « 23 Piège à touristes » (Chapitre 1) : 82 % en français. Ensuite on s'arrête : « 24 Home Sweet Home » et la suite ne sont pas finies. En tout (missions secondaires et ambiance comprises) : 42 % des voix en français, il reste 58 %.
+**Où on en est (version du 2026-12-15 13:42) :** Histoire doublée de l'intro (Prologue) jusqu'à la mission « 25 Sortie d'hôpital » (Chapitre 1) : 86 % en français. Ensuite on s'arrête : « 26 Y a quoi dans le sac ? » et la suite ne sont pas finies. En tout (missions secondaires et ambiance comprises) : 45 % des voix en français, il reste 55 %.
 
 ![Le setup](docs/setup.png)
 
@@ -27,34 +27,34 @@ Windows peut afficher « Éditeur inconnu » : le setup est signé « The king 3
 | Prologue | 1 Prologue | 🟡 93 % (229/245) | 7 % |
 | Chapitre 1 | 2 Partie de pêche | ✅ 98 % (413/420) | 2 % |
 | Chapitre 1 | 3 Aux armes | ✅ 100 % (84/84) | 0 % |
-| Chapitre 1 | 4 Attention indésirable | 🟡 87 % (13/15) | 13 % |
-| Chapitre 1 | 5 Frais de labo | 🟡 38 % (13/34) | 62 % |
-| Chapitre 1 | 6 Plomberie | 🟡 51 % (58/113) | 49 % |
-| Chapitre 1 | 7 Juste une égratignure | 🟡 58 % (197/338) | 42 % |
+| Chapitre 1 | 4 Attention indésirable | ✅ 100 % (15/15) | 0 % |
+| Chapitre 1 | 5 Frais de labo | 🟡 47 % (16/34) | 53 % |
+| Chapitre 1 | 6 Plomberie | 🟡 90 % (102/113) | 10 % |
+| Chapitre 1 | 7 Juste une égratignure | ✅ 99 % (336/338) | 1 % |
 | Chapitre 1 | 7 opt. Rhum de Shirley, scooter du voisin | 🟡 3 % (8/256) | 97 % |
-| Chapitre 1 | 8 Hé, Arnold ! | 🟡 68 % (100/148) | 32 % |
-| Chapitre 1 | 9 Island Dreams | 🟡 47 % (171/363) | 53 % |
-| Chapitre 1 | 10 Feng Shui | 🟡 80 % (77/96) | 20 % |
+| Chapitre 1 | 8 Hé, Arnold ! | 🟡 92 % (136/148) | 8 % |
+| Chapitre 1 | 9 Island Dreams | 🟡 51 % (186/363) | 49 % |
+| Chapitre 1 | 10 Feng Shui | 🟡 85 % (82/96) | 15 % |
 | Chapitre 1 | 10 opt. Fleurs (boutique) | ⬜ 0 % (0/46) | 100 % |
 | Chapitre 1 | 10 opt. Collier (bijouterie) | ⬜ 0 % (0/46) | 100 % |
 | Chapitre 1 | 10 opt. Vêtements chez Andy | ⬜ 0 % (0/47) | 100 % |
 | Chapitre 1 | 10 opt. Pêcher un poisson-perroquet | 🟡 4 % (1/28) | 96 % |
 | Chapitre 1 | 11 Enfin libre | 🟡 82 % (18/22) | 18 % |
 | Chapitre 1 | 13 BuckMe | ✅ 100 % (43/43) | 0 % |
-| Chapitre 1 | 14 Terre à terre | 🟡 81 % (166/205) | 19 % |
+| Chapitre 1 | 14 Terre à terre | 🟡 84 % (172/205) | 16 % |
 | Chapitre 1 | 14 opt. Méditer avec Lucia | 🟡 3 % (5/149) | 97 % |
 | Chapitre 1 | 15-16 Dépôt et épargne BuckMe | ✅ 100 % (22/22) | 0 % |
-| Chapitre 1 | 17 Permission de sortie | 🟡 94 % (1098/1163) | 6 % |
-| Chapitre 1 | 18 Ciel dégagé | ✅ 99 % (259/262) | 1 % |
-| Chapitre 1 | 19 Une vie à construire | 🟡 67 % (8/12) | 33 % |
+| Chapitre 1 | 17 Permission de sortie | ✅ 95 % (1107/1163) | 5 % |
+| Chapitre 1 | 18 Ciel dégagé | ✅ 100 % (261/262) | 0 % |
+| Chapitre 1 | 19 Une vie à construire | 🟡 92 % (11/12) | 8 % |
 | Chapitre 1 | 19 opt. Sonnez la cloche ! | 🟡 8 % (21/277) | 92 % |
-| Chapitre 1 | 20 Bourbier | 🟡 92 % (309/336) | 8 % |
+| Chapitre 1 | 20 Bourbier | 🟡 94 % (316/336) | 6 % |
 | Chapitre 1 | 21 Bye bye Don | ✅ 95 % (76/80) | 5 % |
 | Chapitre 1 | 21 opt. Drogue perdue de Donnie | ⬜ 0 % (0/6) | 100 % |
-| Chapitre 1 | 22 Recalibrage | 🟡 88 % (28/32) | 12 % |
-| Chapitre 1 | 23 Piège à touristes | 🟡 60 % (185/306) | 40 % |
-| Chapitre 1 | 24 Home Sweet Home | 🟡 42 % (105/250) | 58 % |
-| Chapitre 1 | 25 Sortie d'hôpital | 🟡 31 % (59/189) | 69 % |
+| Chapitre 1 | 22 Recalibrage | 🟡 91 % (29/32) | 9 % |
+| Chapitre 1 | 23 Piège à touristes | 🟡 73 % (222/306) | 27 % |
+| Chapitre 1 | 24 Home Sweet Home | 🟡 46 % (115/250) | 54 % |
+| Chapitre 1 | 25 Sortie d'hôpital | 🟡 53 % (101/189) | 47 % |
 | Chapitre 2 | 26 Y a quoi dans le sac ? | 🟡 26 % (5/19) | 74 % |
 | Chapitre 2 | 27 Traque d'ambulance | 🟡 10 % (14/140) | 90 % |
 | Chapitre 2 | 28 Premiers secours | 🟡 29 % (4/14) | 71 % |
@@ -80,6 +80,7 @@ Windows peut afficher « Éditeur inconnu » : le setup est signé « The king 3
 
 | Version | Date | Histoire principale | Tout le jeu (chap. 1-2) | Voix dans le setup |
 |---|---|---|---|---|
+| v2026.12.15-13h42 | 2026-12-15 13:42 | 63 % | 45 % | 3268 |
 | v2026.12.14-21h44 | 2026-12-14 21:44 | 58 % | 42 % | 3158 |
 
 ## Ce que le doublage a coûté

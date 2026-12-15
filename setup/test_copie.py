@@ -109,7 +109,7 @@ def test_mise_a_jour():
         m2, url = moteur.derniere_version()
         n = sum(len(x) for x in moteur.verifier(TEST, m2)["plan"].values())
         chemin = moteur.telecharger(url)
-        assert moteur.installer(TEST, m2, chemin) == n == 3158
+        assert moteur.installer(TEST, m2, chemin) == n == sum(len(a["entrees"]) for a in m2["archives"].values())
         os.remove(chemin)
         print(f"9. mise à jour (GitHub simulé) : téléchargée, {n} voix posées")
         n = sum(len(x) for x in moteur.verifier(TEST, m2)["plan"].values())
@@ -148,16 +148,31 @@ def main():
     v = moteur.verifier(TEST, m)
     assert v["anciens"] == 20 and v["deja"] == 0 and v["inconnus"] == 0, v
     n = moteur.installer(TEST, m, PAQUET)
-    print(f"1. installé : {n} nouvelles voix, {v['anciens']} anciennes FR laissées")
-    assert n == sum(len(a["entrees"]) for a in m["archives"].values()) - 20
+    print(f"1. installé : {n} voix, dont {v['anciens']} anciennes FR remplacées par la version corrigée")
+    assert n == sum(len(a["entrees"]) for a in m["archives"].values())
     for (arch, i), h in anciens.items():
         e = m["archives"][arch]["entrees"][i]
         with open(os.path.join(TEST, m["archives"][arch]["chemin"]), "rb") as f:
-            assert moteur._sha_zone(f, e) == h, "ancienne voix FR touchée"
-    print("   les 20 anciennes voix FR n'ont pas été touchées")
+            assert moteur._sha_zone(f, e) == e["fr"] != h, "ancienne voix FR pas corrigée"
+    print("   les 20 anciennes voix FR ont reçu la correction")
     retour_anciens(anciens)
     v = moteur.verifier(TEST, m)
     assert v["anciens"] == 0 and not any(v["plan"].values()), v
+    # ancienne version FR SANS sauvegarde (posée à la main) : impossible de retrouver l'original, donc laissée telle quelle
+    (arch, i), h = next(iter(anciens.items()))
+    e = m["archives"][arch]["entrees"][i]
+    vieux_fr = next(x for f in __import__("construire_manifeste").lire_listes()[1][arch][e["pos"]]
+                    for x in [open(f, "rb").read()] if hashlib.sha256(x).hexdigest() == h)
+    with open(os.path.join(TEST, m["archives"][arch]["chemin"]), "r+b") as f:
+        f.seek(e["pos"]); avant = f.read(e["taille"]); f.seek(e["pos"]); f.write(vieux_fr)
+    sv = os.path.join(TEST, moteur.DOSSIER_SAUVEGARDE)
+    os.rename(sv, sv + "-ecartee")  # plus aucune sauvegarde utilisable
+    assert moteur.installer(TEST, m, PAQUET) == 0 and moteur.verifier(TEST, m)["anciens"] == 1
+    with open(os.path.join(TEST, m["archives"][arch]["chemin"]), "r+b") as f:
+        assert moteur._sha_zone(f, e) == h
+        f.seek(e["pos"]); f.write(avant)  # la copie de test reprend sa voix du setup pour la suite
+    os.rename(sv + "-ecartee", sv)
+    print("   ancienne voix FR sans sauvegarde : laissée telle quelle, rien écrit")
     photo = os.path.getmtime(os.path.join(ICI, "build", "manifeste.json"))
     for arch, a in m["archives"].items():  # identique au vrai jeu doublé, zone par zone
         if os.path.getmtime(os.path.join(VRAI_JEU, a["chemin"])) > photo:

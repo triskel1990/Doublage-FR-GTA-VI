@@ -93,11 +93,12 @@ def verifier(dossier, m):
     """Ne modifie rien. Classe chaque voix du paquet :
     - anglaise d'origine        -> à poser (plan)
     - déjà notre FR actuel      -> rien à faire (deja)
-    - une ancienne version FR   -> laissée telle quelle, déjà en français (anciens)
+    - une ancienne version FR   -> à corriger : installer() la remet d'origine depuis la sauvegarde du joueur puis pose la nouvelle (anciens)
     - autre chose (modifiée par autre chose que nous) -> laissée telle quelle (inconnus)
-    Renvoie {"plan": {arch: [index]}, "deja": n, "anciens": n, "inconnus": n} ; lève Refus si quoi que ce soit cloche."""
+    Renvoie {"plan": {arch: [index]}, "deja": n, "anciens": n, "a_corriger": {(chemin, pos)}, "inconnus": n} ;
+    lève Refus si quoi que ce soit cloche."""
     _controles(dossier, m)
-    plan, deja, anciens, inconnus, total = {}, 0, 0, 0, 0
+    plan, deja, anciens, inconnus, total, a_corriger = {}, 0, 0, 0, 0, set()
     for arch, a in m["archives"].items():
         rpf = os.path.join(dossier, a["chemin"])
         if os.path.getsize(rpf) != a["taille_fichier"]:
@@ -112,12 +113,42 @@ def verifier(dossier, m):
                 elif h == e["fr"]:
                     deja += 1
                 elif h in e.get("anciens", ()):
-                    anciens += 1
+                    anciens += 1; a_corriger.add((a["chemin"], e["pos"]))
                 else:
                     inconnus += 1
     if inconnus * 2 > total:  # la moitié des voix ne ressemble à rien de connu : autre version du jeu
         raise Refus("Ce jeu ne correspond pas à la version doublée (trop de voix inconnues). Rien n'a été écrit.")
-    return {"plan": plan, "deja": deja, "anciens": anciens, "inconnus": inconnus}
+    return {"plan": plan, "deja": deja, "anciens": anciens, "a_corriger": a_corriger, "inconnus": inconnus}
+
+
+def a_faire(v):
+    """Nombre de voix qu'une installation changerait : les anglaises + nos anciennes versions à corriger."""
+    return sum(len(x) for x in v["plan"].values()) + v["anciens"]
+
+
+def remettre_anciennes(dossier, cibles):
+    """Nos anciennes versions FR (cibles = {(chemin, pos)}) remises à l'origine depuis les sauvegardes du joueur, pour
+    recevoir la version corrigée. Sans sauvegarde qui redonne exactement l'original, la voix reste telle quelle."""
+    cibles, fait = set(cibles), 0
+    for rep in sauvegardes(dossier):
+        idx = json.load(open(os.path.join(rep, "index.json")))["entrees"]
+        if not any((x["chemin"], x["pos"]) in cibles for x in idx):
+            continue
+        with open(os.path.join(rep, "original.zst"), "rb") as fz:
+            lecteur = zstandard.ZstdDecompressor().stream_reader(fz)
+            morceaux = [[(d, _lire(lecteur, n)) for d, n in x["blocs"]] for x in idx]
+        for x, mx in zip(idx, morceaux):
+            if (x["chemin"], x["pos"]) not in cibles:
+                continue
+            with open(os.path.join(dossier, x["chemin"]), "r+b") as f:
+                f.seek(x["pos"]); zone = bytearray(f.read(x["taille"]))
+                for d, b in mx:
+                    zone[d:d + len(b)] = b
+                if hashlib.sha256(zone).hexdigest() != x["orig"]:
+                    continue  # vérifié en mémoire avant d'écrire : cette sauvegarde ne redonne pas l'original
+                f.seek(x["pos"]); f.write(zone); f.flush(); os.fsync(f.fileno())
+            cibles.discard((x["chemin"], x["pos"])); fait += 1
+    return fait
 
 
 def _lire(lecteur, n):
@@ -145,7 +176,12 @@ def verifier_paquet(m, paquet):
 
 
 def installer(dossier, m, paquet, progres=lambda fait, total, texte: None):
-    plan = verifier(dossier, m)["plan"]
+    v = verifier(dossier, m)
+    if v["a_corriger"]:
+        verifier_paquet(m, paquet)  # avant de remettre quoi que ce soit en anglais : le paquet doit être entier
+        if remettre_anciennes(dossier, v["a_corriger"]):
+            v = verifier(dossier, m)
+    plan = v["plan"]
     a_ecrire = sum(len(v) for v in plan.values())
     if not a_ecrire:
         return 0
@@ -212,7 +248,7 @@ def retour_arriere(dossier, m, progres=lambda fait, total, texte: None):
     reps = sauvegardes(dossier)
     if not reps:
         raise Refus("Aucune sauvegarde trouvée : le doublage n'a pas été installé avec ce setup.")
-    travail = []
+    travail, vu = [], {}  # vu : état simulé d'une voix après les sauvegardes plus récentes
     for rep in reps:
         idx = json.load(open(os.path.join(rep, "index.json")))["entrees"]
         with open(os.path.join(rep, "original.zst"), "rb") as fz:
@@ -221,10 +257,15 @@ def retour_arriere(dossier, m, progres=lambda fait, total, texte: None):
         for x, mx in zip(idx, morceaux):
             with open(os.path.join(dossier, x["chemin"]), "rb") as f:
                 f.seek(x["pos"]); zone = bytearray(f.read(x["taille"]))
+            for p, z in vu.get(x["chemin"], ()):  # ce qu'une sauvegarde plus récente aura déjà remis à cet endroit
+                d, f_ = max(p, x["pos"]), min(p + len(z), x["pos"] + x["taille"])
+                if d < f_:
+                    zone[d - x["pos"]:f_ - x["pos"]] = z[d - p:f_ - p]
             if hashlib.sha256(zone).hexdigest() == x["orig"]:
                 continue  # déjà d'origine
             for d, b in mx:
                 zone[d:d + len(b)] = b
+            vu.setdefault(x["chemin"], []).append((x["pos"], zone))
             if hashlib.sha256(zone).hexdigest() != x["orig"]:
                 raise Refus(f"{x['chemin']} : la sauvegarde ne redonne pas l'original à {x['pos']:#x}. Rien n'a été écrit.")
         travail.append((rep, idx, morceaux))
